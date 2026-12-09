@@ -94,10 +94,10 @@ def main():
             return 1
         for position, name in enumerate(metadata["feature_names"], start=1):
             print(f"{position:2}. {name}")
-        if not args.values and not args.file:
+        if args.values is None and args.file is None:
             return 0
 
-    if not args.values and not args.file:
+    if args.values is None and args.file is None:
         parser.error("provide --values or --file (or use --show-features alone)")
     try:
         values = args.values.split(",") if args.values is not None else read_file(args.file)
