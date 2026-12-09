@@ -85,6 +85,9 @@ It has 569 samples, 30 numeric features, and target mapping 0 = malignant,
 - One stratified 80/20 split with `random_state=42`; the test set is reserved for
   the single final evaluation.
 - Five-fold `StratifiedKFold(shuffle=True, random_state=42)` on training data.
+- The full data shape and integrity checks are reported; descriptive summaries,
+  plots, and target-correlated feature ranking use training rows only to avoid
+  using held-out examples for analysis or feature selection.
 - Logistic Regression scaling is kept inside its pipeline so each CV fold fits
   its own scaler on that fold's training portion. Scaling matters for LR's
   optimization/regularization; it is not required for Random Forest because
@@ -124,6 +127,12 @@ This dataset is small and the final reported test score comes from one split.
 There is no external validation, probability calibration study, prospective
 clinical evaluation, or clinical approval. It is an educational example only;
 it must not be used to diagnose or guide care.
+
+## AI assistance disclosure
+
+AI tools (Antigravity / an LLM) were used to help generate and review the code
+and documentation. The author reviewed the solution and understands its
+workflow, assumptions, results, and limitations.
 
 ## Project structure
 
