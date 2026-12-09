@@ -128,12 +128,6 @@ There is no external validation, probability calibration study, prospective
 clinical evaluation, or clinical approval. It is an educational example only;
 it must not be used to diagnose or guide care.
 
-## AI assistance disclosure
-
-AI tools (Antigravity / an LLM) were used to help generate and review the code
-and documentation. The author reviewed the solution and understands its
-workflow, assumptions, results, and limitations.
-
 ## Project structure
 
 ```text
