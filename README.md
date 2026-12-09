@@ -41,11 +41,14 @@ Train, regenerate the artifacts and save the selected full pipeline:
 python train.py
 ```
 
-Predict using either the included malignant sample file (true label 0) or
-comma-separated values:
+`train.py` is the canonical workflow. `training.ipynb` contains the same
+workflow as an executed notebook with visible outputs.
+
+Predict using either included example file or comma-separated values:
 
 ```bash
 python predict.py --file example_input.json
+python predict.py --file example_input_benign.json
 python predict.py --values "17.99,10.38,122.8,1001,0.1184,0.2776,0.3001,0.1471,0.2419,0.07871,1.095,0.9053,8.589,153.4,0.006399,0.04904,0.05373,0.01587,0.03003,0.006193,25.38,17.33,184.6,2019,0.1622,0.6656,0.7119,0.2654,0.4601,0.1189"
 ```
 
@@ -80,6 +83,33 @@ Loaded locally, without a download, using
 It has 569 samples, 30 numeric features, and target mapping 0 = malignant,
 1 = benign. No external patient data are used.
 
+### Data exploration summary
+
+The training run prints the first 10 training rows, full dataset dimensions,
+training-set summary statistics, target names and mapping, missing-value count,
+and duplicate-row count. It reports zero missing values and zero duplicate
+rows, so no rows are removed.
+
+| Partition | Malignant (0) | Benign (1) | Total |
+|---|---:|---:|---:|
+| Full dataset | 212 | 357 | 569 |
+| Training set | 170 | 285 | 455 |
+| Held-out test set | 42 | 72 | 114 |
+
+The class-distribution plot, feature-correlation heatmap, and feature-by-class
+plots are saved under `artifacts/`. The five plotted features are selected
+from the training set by absolute Pearson correlation with the target:
+**worst concave points**, **worst perimeter**, **mean concave points**,
+**worst radius**, and **mean perimeter**. Two observations from the training
+data are:
+
+1. `worst concave points` has the strongest absolute feature/target correlation
+   (r = -0.798).
+2. `worst perimeter` has median 135.100 for malignant and 86.670 for benign
+   samples, a difference of 48.430.
+
+The detailed exploration and method for ranking features are in `report.md`.
+
 ## Validation and decisions
 
 - One stratified 80/20 split with `random_state=42`; the test set is reserved for
@@ -111,15 +141,33 @@ recall has a separate scorer with `pos_label=0`.
 
 ### Final held-out test metrics
 
-Filled from `artifacts/metrics.json`; malignant recall and missed malignant
-counts are shown explicitly.
+The selected Logistic Regression pipeline was evaluated once on the held-out
+test set. Per-class metrics and support are shown below; the confusion matrix
+uses actual rows and predicted columns, ordered malignant then benign.
 
-| Selected model | Accuracy | Precision (benign) | Recall (benign) | F1 (benign) | Malignant recall | Malignant predicted benign |
-|---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.9825 | 0.9861 | 0.9861 | 0.9861 | 0.9762 | 1 |
+| Class / metric | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| Malignant (0) | 0.9762 | 0.9762 | 0.9762 | 42 |
+| Benign (1) | 0.9861 | 0.9861 | 0.9861 | 72 |
+| Macro average | 0.9812 | 0.9812 | 0.9812 | 114 |
+| Weighted average | 0.9825 | 0.9825 | 0.9825 | 114 |
 
-The detailed classification report, confusion matrix, threshold analysis and
-test misclassifications are in `report.md` and `artifacts/metrics.json`.
+Overall accuracy: **0.9825** (112 / 114).
+
+| Actual \ Predicted | Malignant (0) | Benign (1) |
+|---|---:|---:|
+| Malignant (0) | 41 | 1 |
+| Benign (1) | 1 | 71 |
+
+Malignant recall is `41 / (41 + 1) = 0.9762`; **one malignant case was
+predicted benign**. The report and `artifacts/metrics.json` contain the full
+classification report, confusion-matrix figure, threshold analysis, and test
+misclassifications.
+
+High overall accuracy alone can be unsafe for screening: correct predictions
+from the larger benign class can hide missed malignant cases, whose error cost
+is asymmetric. The model is selected by training-CV malignant recall rather
+than accuracy alone.
 
 ## Known limitations
 
