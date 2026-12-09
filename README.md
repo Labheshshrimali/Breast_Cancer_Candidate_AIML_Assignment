@@ -128,6 +128,13 @@ There is no external validation, probability calibration study, prospective
 clinical evaluation, or clinical approval. It is an educational example only;
 it must not be used to diagnose or guide care.
 
+## AI assistance disclosure
+
+AI tools assisted with drafting and reviewing parts of the code and
+documentation. The author ran and reviewed the solution and understands its
+workflow, assumptions, results, and limitations. AI assistance was used as a
+tool, not as a substitute for the author's review and understanding.
+
 ## Project structure
 
 ```text
