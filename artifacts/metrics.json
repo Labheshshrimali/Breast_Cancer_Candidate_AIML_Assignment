@@ -1,0 +1,172 @@
+{
+  "dataset": {
+    "samples": 569,
+    "features": 30,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "class_counts": {
+      "benign": 357,
+      "malignant": 212
+    },
+    "train_class_counts": {
+      "benign": 285,
+      "malignant": 170
+    },
+    "test_class_counts": {
+      "benign": 72,
+      "malignant": 42
+    }
+  },
+  "informative_features": [
+    "worst concave points",
+    "worst perimeter",
+    "mean concave points",
+    "worst radius",
+    "mean perimeter"
+  ],
+  "observations": [
+    "The strongest absolute feature/target correlation is worst concave points (r=-0.798); it is among the five plotted features.",
+    "worst perimeter has median 135.100 for malignant samples and 86.670 for benign samples (absolute median difference 48.430)."
+  ],
+  "cv_results": [
+    {
+      "model": "Dummy (most frequent)",
+      "accuracy": "0.6264 \u00b1 0.0000",
+      "precision": "0.6264 \u00b1 0.0000",
+      "recall": "1.0000 \u00b1 0.0000",
+      "f1": "0.7703 \u00b1 0.0000",
+      "roc_auc": "0.5000 \u00b1 0.0000",
+      "malignant_recall": "0.0000 \u00b1 0.0000"
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": "0.9780 \u00b1 0.0110",
+      "precision": "0.9795 \u00b1 0.0181",
+      "recall": "0.9860 \u00b1 0.0147",
+      "f1": "0.9825 \u00b1 0.0087",
+      "roc_auc": "0.9959 \u00b1 0.0055",
+      "malignant_recall": "0.9647 \u00b1 0.0322"
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": "0.9648 \u00b1 0.0197",
+      "precision": "0.9758 \u00b1 0.0229",
+      "recall": "0.9684 \u00b1 0.0288",
+      "f1": "0.9718 \u00b1 0.0161",
+      "roc_auc": "0.9904 \u00b1 0.0080",
+      "malignant_recall": "0.9588 \u00b1 0.0395"
+    }
+  ],
+  "selected_model": "Logistic Regression",
+  "test_metrics": {
+    "accuracy": 0.9824561403508771,
+    "precision_malignant": 0.9761904761904762,
+    "recall_malignant": 0.9761904761904762,
+    "f1_malignant": 0.9761904761904762,
+    "precision_benign": 0.9861111111111112,
+    "recall_benign": 0.9861111111111112,
+    "f1_benign": 0.9861111111111112,
+    "malignant_recall": 0.9761904761904762,
+    "malignant_true_positives": 41,
+    "malignant_false_negatives": 1,
+    "benign_false_alarms": 1,
+    "roc_auc_benign": 0.9953703703703703,
+    "confusion_matrix": [
+      [
+        41,
+        1
+      ],
+      [
+        1,
+        71
+      ]
+    ]
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n   malignant     0.9762    0.9762    0.9762        42\n      benign     0.9861    0.9861    0.9861        72\n\n    accuracy                         0.9825       114\n   macro avg     0.9812    0.9812    0.9812       114\nweighted avg     0.9825    0.9825    0.9825       114",
+  "threshold_analysis": [
+    {
+      "threshold": 0.1,
+      "malignant_recall": 0.9882352941176471,
+      "benign_false_alarms": 26,
+      "benign_false_alarm_rate": 0.0912280701754386
+    },
+    {
+      "threshold": 0.2,
+      "malignant_recall": 0.9823529411764705,
+      "benign_false_alarms": 14,
+      "benign_false_alarm_rate": 0.04912280701754386
+    },
+    {
+      "threshold": 0.3,
+      "malignant_recall": 0.9823529411764705,
+      "benign_false_alarms": 10,
+      "benign_false_alarm_rate": 0.03508771929824561
+    },
+    {
+      "threshold": 0.4,
+      "malignant_recall": 0.9764705882352941,
+      "benign_false_alarms": 7,
+      "benign_false_alarm_rate": 0.02456140350877193
+    },
+    {
+      "threshold": 0.5,
+      "malignant_recall": 0.9647058823529412,
+      "benign_false_alarms": 4,
+      "benign_false_alarm_rate": 0.014035087719298246
+    },
+    {
+      "threshold": 0.6,
+      "malignant_recall": 0.9411764705882353,
+      "benign_false_alarms": 2,
+      "benign_false_alarm_rate": 0.007017543859649123
+    },
+    {
+      "threshold": 0.7,
+      "malignant_recall": 0.9235294117647059,
+      "benign_false_alarms": 1,
+      "benign_false_alarm_rate": 0.0035087719298245615
+    },
+    {
+      "threshold": 0.8,
+      "malignant_recall": 0.888235294117647,
+      "benign_false_alarms": 0,
+      "benign_false_alarm_rate": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "malignant_recall": 0.8764705882352941,
+      "benign_false_alarms": 0,
+      "benign_false_alarm_rate": 0.0
+    }
+  ],
+  "threshold_comparison": {
+    "high_threshold": 0.5,
+    "high_recall": 0.9647058823529412,
+    "high_false_alarms": 4,
+    "low_threshold": 0.2,
+    "low_recall": 0.9823529411764705,
+    "low_false_alarms": 14
+  },
+  "misclassified_samples": [
+    {
+      "index": 541,
+      "true_label": 1,
+      "true_name": "benign",
+      "predicted_label": 0,
+      "predicted_name": "malignant",
+      "p_malignant": 0.6341381443270038,
+      "p_benign": 0.3658618556729962,
+      "hypothesis": "worst perimeter=113.500; its distance to the true-class training median is 26.830, versus 21.600 to the other-class training median. This single-feature overlap may contribute to the error."
+    },
+    {
+      "index": 73,
+      "true_label": 0,
+      "true_name": "malignant",
+      "predicted_label": 1,
+      "predicted_name": "benign",
+      "p_malignant": 0.09127185224061152,
+      "p_benign": 0.9087281477593885,
+      "hypothesis": "worst perimeter=110.300; its distance to the true-class training median is 24.800, versus 23.630 to the other-class training median. This single-feature overlap may contribute to the error."
+    }
+  ]
+}
